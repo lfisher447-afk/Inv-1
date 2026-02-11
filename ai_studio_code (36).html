@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =========================================
+         1. ANALYTICS & TAGS
+         ========================================= -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          "gtm.start": new Date().getTime(),
+          event: "gtm.js",
+        });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-56W5VNZD");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQCTP11KMS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-ZQCTP11KMS");
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Norepted Ultra v2.1 (Combined)</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap" rel="stylesheet" />
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fetch-no-cors@1.0.13/dist/index.min.js"></script>
+    
+    <!-- X-Frame-Anywhere Module -->
+    <script type="module" src="https://cdn.jsdelivr.net/gh/x64bitMango/x-frame-anywhere/x-frame-anywhere.js"></script>
+
+    <!-- =========================================
+         2. CSS STYLES (Merged v1.7 & v2.0)
+         ========================================= -->
+    <style>
+        :root {
+            --primary: #58C114;
+            --primary-hover: #64dd17;
+            --secondary: #AB47BC;
+            --secondary-hover: #ba68c8;
+            --danger: #D73939;
+            --warning: #FFC107;
+            --bg: #0b0c15;
+            --card-bg: rgba(20, 20, 25, 0.75);
+            --text: #fff;
+            --font: 'Fredoka', sans-serif;
+        }
+
+        /* Base & Reset */
+        * { box-sizing: border-box; }
+        html { font-family: var(--font); color: var(--text); }
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            background: linear-gradient(to bottom, #1e88e5, #00008b);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex; flex-direction: column;
+        }
+        body.optimized { background: #0b0c15; }
+        body.optimized * { animation: none !important; transition: none !important; }
+
+        /* Particles & Backgrounds */
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; top: 0; left: 0; }
+        .bg-gradient-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: radial-gradient(circle at center, rgba(30,30,60,0.5), transparent);
+            z-index: -2; pointer-events: none;
+        }
+
+        /* Animations */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .3s ease-out, transform .3s ease-out; }
+        .fade-in.active { opacity: 1; transform: translateY(0); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .logo { font-size: 24px; font-weight: 700; color: #ff6b6b; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-btn {
+            background: transparent; border: none; color: #fff; font-size: 16px;
+            cursor: pointer; padding: 8px 12px; border-radius: 5px; transition: all .2s;
+            display: flex; align-items: center; gap: 5px; font-family: var(--font);
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.1); color: var(--warning); }
+        .nav-btn.active-tab { color: var(--primary); background: rgba(88, 193, 20, 0.2); }
+        .nav-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .badge-new {
+            background-color: #ff4757; color: #fff; font-size: 10px; padding: 2px 6px;
+            border-radius: 10px; margin-left: 5px; animation: badge-bounce 2s infinite; pointer-events: none;
+        }
+        @keyframes badge-bounce { 0%,20%,50%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-3px)} 60%{transform:translateY(-1.5px)} }
+
+        /* Main Layout */
+        main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        .spa-section { display: none; width: 100%; animation: fadeIn 0.4s ease-out; flex-direction: column; align-items: center; }
+        .spa-section.active-section { display: flex; }
+
+        /* Cards & Input */
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; padding: 20px; width: 100%; margin-bottom: 20px;
+            backdrop-filter: blur(5px); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        h1, h2, h3 { text-align: center; }
+        
+        .input-group { display: flex; gap: 10px; width: 100%; max-width: 600px; margin: 20px 0; justify-content: center; }
+        input[type="text"], input[type="number"], select {
+            background: rgba(0,0,0,0.4); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px; padding: 12px 20px; font-size: 16px; width: 100%;
+            font-family: var(--font); outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: rgba(0,0,0,0.6); }
+
+        /* Buttons */
+        .primary-btn, .secondary-btn, .text-btn { font-family: var(--font); cursor: pointer; border-radius: 8px; border: none; transition: 0.2s; }
+        .primary-btn { background: var(--primary); color: #fff; padding: 10px 24px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 0 #3e8e0e; }
+        .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        .primary-btn:active { transform: translateY(0); box-shadow: none; }
+        
+        .secondary-btn { background: var(--secondary); color: #fff; padding: 10px 20px; font-size: 16px; box-shadow: 0 4px 0 #7b1fa2; }
+        .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        
+        .text-btn { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #ddd; padding: 5px 10px; }
+        .text-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        /* Switches & Settings */
+        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* Video Player Elements */
+        .video-container { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .video-wrapper { 
+            position: relative; background: #000; border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5); margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+        .video-wrapper:hover { transform: translateY(-2px); border-color: var(--primary); }
+        
+        /* Floating Controls on Video */
+        .video-controls-side {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 5px; padding: 5px;
+            background: rgba(255,255,255,0.1); border-radius: 8px; backdrop-filter: blur(2px); z-index: 10;
+        }
+        .ctrl-btn {
+            width: 30px; height: 30px; border: 1px solid #fff; background: transparent; color: #fff;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: 0.2s;
+        }
+        .ctrl-btn:hover { background: rgba(255,255,255,0.3); }
+        .ctrl-close { position: absolute; top: 10px; right: 10px; background: var(--danger); border: none; z-index: 20; }
+        .ctrl-close:hover { background: #e16b6b; }
+
+        /* Search Results */
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; width: 100%; margin-top: 20px; }
+        .video-card { background: rgba(0,0,0,0.6); border-radius: 8px; overflow: hidden; cursor: pointer; transition: 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+        .video-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 5px 15px rgba(88, 193, 20, 0.2); }
+        .thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+        .details { padding: 12px; text-align: left; }
+        .title { font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .author { font-size: 0.8rem; color: #aaa; }
+
+        /* Bookmarks & Links Grids */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; width: 100%; }
+        .bookmarkletdiv { 
+            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); 
+            padding: 20px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; 
+            transition: 0.3s; text-align: center; 
+        }
+        .bookmarkletdiv:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        .bookmarklet { width: 100%; text-decoration: none; display: block; margin-bottom: 10px; }
+        
+        .proxy-card { 
+            background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px; 
+            cursor: pointer; transition: 0.2s; 
+        }
+        .proxy-card:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); }
+        .proxy-card.selected { border-color: var(--primary); background: rgba(88, 193, 20, 0.2); }
+        
+        /* Utils */
+        .toast { 
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); 
+            background: #000; border: 1px solid var(--primary); color: var(--primary); 
+            padding: 10px 20px; border-radius: 30px; font-weight: bold; z-index: 9999; 
+            opacity: 0; transition: 0.3s; pointer-events: none; 
+        }
+        .toast.show { opacity: 1; bottom: 50px; }
+        .highlight { color: var(--primary); font-weight: bold; }
+        .hidden { display: none !important; }
+
+        footer { margin-top: 50px; padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; color: #888; width: 100%; }
+        footer a { color: var(--secondary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <!-- GTAG Noscript -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-56W5VNZD" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
+    
+    <div id="particles-js"></div>
+    <div class="bg-gradient-overlay"></div>
+
+    <!-- =========================================
+         3. NAVIGATION
+         ========================================= -->
+    <nav class="navbar fade-in">
+        <div class="logo">NOREPTED <span style="font-size:0.6em; background:var(--primary); color:black; padding:2px 5px; border-radius:4px; margin-left: 8px;">ULTRA</span></div>
+        <div class="nav-links">
+            <button class="nav-btn active-tab" onclick="app.switchView('home')">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> Home
+            </button>
+            <button class="nav-btn" onclick="app.switchView('search')">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg> Search
+            </button>
+            <button class="nav-btn" onclick="app.switchView('bookmarklets')">
+               <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg> Tools
+            </button>
+            <button class="nav-btn" onclick="app.switchView('links')">
+                <span class="badge-new">New!</span> Links
+            </button>
+            <button class="nav-btn" onclick="app.switchView('about')">About</button>
+            <button class="nav-btn" onclick="app.switchView('settings')">Settings</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- =========================================
+             4. HOME VIEW (PLAYER)
+             ========================================= -->
+        <section id="view-home" class="spa-section active-section">
+            <h1 class="fade-in">Secure Player</h1>
+            
+            <div id="instructions-box" class="card fade-in" style="max-width: 800px;">
+                <div class="card-header">
+                    <h2>Instructions</h2>
+                    <button class="text-btn" onclick="document.getElementById('instructions-box').classList.add('hidden')">Hide</button>
+                </div>
+                <div style="text-align: left; line-height: 1.6; color: #ccc;">
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>► Paste a link below and hit <span class="highlight">LAUNCH</span> or Enter.</li>
+                        <li>► Press <span class="highlight">-</span> (Dash) to panic exit to Google.</li>
+                        <li>► Press <span class="highlight">/</span> (Slash) to cloak tab as Google Drive.</li>
+                    </ul>
+                    <div style="margin-top:10px;">
+                         <button onclick="app.aboutBlank()" class="secondary-btn">Open in About:Blank</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group fade-in">
+                <input type="text" id="video-link" placeholder="Paste YouTube link here..." />
+                <button id="launch-btn" class="primary-btn">LAUNCH</button>
+            </div>
+            
+            <div style="margin-bottom: 20px;" class="fade-in">
+                <span id="backend-status" style="color: var(--warning); font-size: 0.9rem;">Connecting to network...</span>
+            </div>
+
+            <button onclick="app.clearVideos()" class="text-btn fade-in" style="margin-bottom: 10px;">Clear All Videos</button>
+
+            <div class="video-container" id="video-grid">
+                <!-- Videos injected here -->
+            </div>
+        </section>
+
+        <!-- =========================================
+             5. SEARCH VIEW
+             ========================================= -->
+        <section id="view-search" class="spa-section">
+            <h1 class="fade-in">Search Invidious</h1>
+            <div class="input-group fade-in">
+                <input type="text" id="search-input" placeholder="Search keywords..." onkeypress="if(event.key==='Enter') app.search()"/>
+                <button onclick="app.search()" class="primary-btn">SEARCH</button>
+            </div>
+            <div id="search-results" class="results-grid fade-in"></div>
+        </section>
+
+        <!-- =========================================
+             6. BOOKMARKLETS VIEW
+             ========================================= -->
+        <section id="view-bookmarklets" class="spa-section">
+            <h1 class="fade-in">Bookmarklets</h1>
+            <div class="card fade-in">
+                <h3 style="margin:0;">Drag buttons to your bookmarks bar</h3>
+                <p style="color:#aaa;">Or click to activate on this specific page.</p>
+            </div>
+            <div id="bookmarklets-container" class="grid-container fade-in">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- =========================================
+             7. LINKS VIEW
+             ========================================= -->
+        <section id="view-links" class="spa-section">
+            <h1 class="fade-in">Proxy Link Tester</h1>
+            <div class="card fade-in">
+                <p>Fetches live links from ByePassHub.</p>
+                <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+                    <button id="selectAll" class="secondary-btn" disabled>Select All</button>
+                    <button id="openSelected" class="secondary-btn" disabled>Open Selected (<span id="count">0</span>)</button>
+                </div>
+            </div>
+            <div id="linkGrid" class="grid-container fade-in"></div>
+            <div class="input-group fade-in" style="justify-content:center; margin-top:20px;">
+                <button id="fetchLinks" class="primary-btn">Load Links</button>
+                <button id="customFetch" class="secondary-btn">Load +15</button>
+            </div>
+            <p id="progressText" style="color: #aaa;" class="hidden">Loading...</p>
+        </section>
+
+        <!-- =========================================
+             8. SETTINGS VIEW
+             ========================================= -->
+        <section id="view-settings" class="spa-section">
+            <h1 class="fade-in">Settings</h1>
+            <div class="card fade-in" style="max-width: 600px;">
+                <div class="setting-row">
+                    <span>Performance Mode (Disable Particles)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="opt-toggle" onchange="app.toggleOpt()">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <span>Force X-Frame-Anywhere (Proxy)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="xframe-toggle" onchange="app.toggleXFrame()">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <span>Invidious Backend</span>
+                    <select id="backend-select" style="max-width: 200px;" onchange="app.changeBackend()">
+                        <option value="auto">Auto-Select (Best)</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span>Security Control Panel</span>
+                    <button class="secondary-btn" onclick="security.injectPanel()">Open Panel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             9. ABOUT VIEW
+             ========================================= -->
+        <section id="view-about" class="spa-section">
+            <h1 class="fade-in">About Norepted Ultra</h1>
+            <div class="card fade-in">
+                <h2>What is this?</h2>
+                <p>Norepted Ultra is the culmination of version 1.7 features with version 2.0 architecture. It provides ad-free YouTube viewing, search capabilities, proxy links, and advanced browser bookmarklets in a secure, privacy-focused environment.</p>
+                <a href="https://github.com/wea-f/Norepted" target="_blank">View GitHub Repository</a>
+            </div>
+            <div class="card fade-in" style="border-color: var(--danger);">
+                <h3 style="color: var(--danger);">Disclaimer</h3>
+                <p>I am NOT responsible for how you use this tool. It is intended for educational purposes only.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fade-in">
+        <p>Norepted Ultra v2.1 | Combined Codebase</p>
+        <p>Made by WG563 / wea-f</p>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <!-- =========================================
+         10. SCRIPTS & LOGIC
+         ========================================= -->
+
+    <!-- Particles Lib -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- SECURITY MODULE (Browser Side) -->
+    <script type="module">
+        // Import Security Dependencies
+        import XFrameAnywhere from 'https://cdn.jsdelivr.net/gh/x64bitMango/x-frame-anywhere/x-frame-anywhere.js';
+        import FingerprintJS from 'https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@4.4.2/dist/fp.min.js';
+        import CryptoJS from 'https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/index.js';
+
+        const security = {
+            config: { redirectUrl: 'https://google.com', banList: new Set() },
+            isMonitoring: false,
+            
+            async start() {
+                if(this.isMonitoring) return;
+                console.log("%c SecFormtress Active ", "background: #58C114; color: black; font-weight: bold;");
+                this.isMonitoring = true;
+                
+                // Define Custom Element ONLY if not defined to prevent errors
+                if (!customElements.get('x-frame-anywhere')) {
+                    try {
+                        customElements.define('x-frame-anywhere', class extends XFrameAnywhere {});
+                    } catch(e) { console.log('X-Frame already defined'); }
+                }
+
+                // Load Fingerprint
+                const fp = await FingerprintJS.load();
+                const result = await fp.get();
+                this.fingerprint = result.visitorId;
+
+                // Anti-Frame Check (If not intended)
+                // Note: We use iframes for videos, so we don't block all framing, 
+                // but we might check if WE are framed.
+                if(window.self !== window.top) {
+                    console.warn("Security: Application is running inside an iframe.");
+                }
+            },
+
+            injectPanel() {
+                if(document.getElementById('sec-panel')) return;
+                const div = document.createElement('div');
+                div.id = 'sec-panel';
+                div.style.cssText = "position:fixed; top:20px; right:20px; background:rgba(0,0,0,0.9); border:1px solid #58C114; padding:20px; z-index:99999; color:#fff; border-radius:8px; font-family:sans-serif; text-align:left; box-shadow: 0 0 20px rgba(88,193,20,0.3);";
+                div.innerHTML = `
+                    <h3 style="color:#58C114; margin-top:0;">Security Fortress</h3>
+                    <p>Status: <span style="color:#58C114">Active</span></p>
+                    <p>Visitor ID: <code style="color:#aaa">${this.fingerprint || 'Loading...'}</code></p>
+                    <button id="close-sec" style="color:white; background:#D73939; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Close Panel</button>
+                `;
+                document.body.appendChild(div);
+                document.getElementById('close-sec').onclick = () => div.remove();
+            }
+        };
+
+        // Expose to window for buttons to access
+        window.security = security;
+        
+        // Start Security
+        window.addEventListener('load', () => security.start());
+    </script>
+
+    <!-- APP LOGIC -->
+    <script>
+        // Data Configuration
+        const INSTANCES = [
+            'https://invidious.lunivers.trade', 'https://invidious.ritoge.com', 'https://yewtu.be',
+            'https://vid.puffyan.us', 'https://invidious.drgns.space', 'https://inv.tux.pizza',
+            'https://invidious.io', 'https://invidious.privacydev.net'
+        ];
+
+        const BOOKMARKLETS = [
+            { name: "Tab Cloak", src: "https://cdn.jsdelivr.net/gh/wea-f/Norepted@f1eb7a9/bookmarklets/tabcloak.js", desc: "Disguise tab as Drive" },
+            { name: "Edpuzzle Cheats", src: "https://cdn.jsdelivr.net/gh/ading2210/edpuzzle-answers@latest/script.js", desc: "Get answers" },
+            { name: "Edit Page", code: 'document.body.contentEditable="true"==document.body.contentEditable?"false":"true"', desc: "Edit text on any site" },
+            { name: "Dark Mode", code: "document.querySelectorAll('*').forEach(e=>e.setAttribute('style','background-color:#222;background-image:none;color:#'+(/^A|BU/.test(e.tagName)?'36c;text-decoration:underline;':'eee;')+e.getAttribute('style')))", desc: "Force Dark Mode" },
+            { name: "Piano", code: 'void(document.head.appendChild(document.createElement("script")).src="https://cdn.jsdelivr.net/gh/Krazete/bookmarklets/piano.min.js")', desc: "Play Piano" },
+            { name: "X-Ray Goggles", code: "(function(){var script=document.createElement('script');script.src='https://x-ray-goggles.mouse.org/webxray.js';script.className='webxray';script.setAttribute('data-lang','en-US');script.setAttribute('data-baseuri','https://x-ray-goggles.mouse.org');document.body.appendChild(script);}())", desc: "Inspect Elements" },
+            { name: "Asteroids", src: "https://cdn.jsdelivr.net/gh/skysthelimitt/Selenite/js/asteroids.min.js", desc: "Destroy the page" },
+            { name: "Ad Blocker", src: "https://cdn.jsdelivr.net/gh/wea-f/Norepted@1bbb8e7/bookmarklets/adblocker.js", desc: "Simple Ad blocker" }
+        ];
+
+        // Application State
+        const state = {
+            activeInstance: null,
+            xframe: localStorage.getItem('xframe') === 'true',
+            optimized: localStorage.getItem('optimized') === 'true',
+            linksData: [],
+            selectedLinks: new Set(),
+            linksIndex: 0
+        };
+
+        const app = {
+            async init() {
+                // Initialize UI based on saved settings
+                if (!state.optimized) {
+                    particlesJS.load('particles-js', 'https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js/particles.json', null);
+                } else {
+                    document.body.classList.add('optimized');
+                    const toggle = document.getElementById('opt-toggle');
+                    if(toggle) toggle.checked = true;
+                }
+                
+                const xToggle = document.getElementById('xframe-toggle');
+                if(xToggle) xToggle.checked = state.xframe;
+
+                // Load Components
+                this.renderBookmarklets();
+                this.loadSavedVideos();
+                await this.findInstance();
+
+                // Event Listeners
+                document.getElementById('launch-btn').addEventListener('click', () => this.launchVideo());
+                document.getElementById('video-link').addEventListener('keypress', (e) => { if (e.key === 'Enter') this.launchVideo(); });
+                
+                // Links Page Listeners
+                document.getElementById('fetchLinks').addEventListener('click', () => this.linksLoad(15));
+                document.getElementById('customFetch').addEventListener('click', () => this.linksLoad(15));
+                document.getElementById('selectAll').addEventListener('click', () => this.linksToggleAll());
+                document.getElementById('openSelected').addEventListener('click', () => this.linksOpen());
+
+                // Global Shortcuts
+                window.addEventListener('keyup', (e) => {
+                    if (e.key === '-') window.location.replace("https://google.com");
+                    if (e.key === '/') { 
+                        document.title = "My Drive - Google Drive"; 
+                        this.changeFavicon("https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png");
+                        this.toast("Tab Cloaked!");
+                    }
+                });
+            },
+
+            // --- NAVIGATION ---
+            switchView(viewId) {
+                document.querySelectorAll('.spa-section').forEach(el => el.classList.remove('active-section'));
+                document.getElementById('view-' + viewId).classList.add('active-section');
+                
+                // Update Nav Buttons
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-tab'));
+                const clickedBtn = document.querySelector(`.nav-btn[onclick*="${viewId}"]`);
+                if(clickedBtn) clickedBtn.classList.add('active-tab');
+                
+                window.scrollTo(0,0);
+            },
+
+            // --- BACKEND LOGIC ---
+            async findInstance() {
+                const status = document.getElementById('backend-status');
+                const select = document.getElementById('backend-select');
+                
+                // Quick race to find the fastest instance
+                const checks = INSTANCES.map(url => 
+                    fetch(`${url}/api/v1/stats`, { signal: AbortSignal.timeout(3000) })
+                    .then(r => r.ok ? url : Promise.reject())
+                );
+
+                try {
+                    const winner = await Promise.any(checks);
+                    state.activeInstance = winner;
+                    status.innerHTML = `Connected to <span style="color:#58C114">${new URL(winner).hostname}</span>`;
+                    status.style.color = "#58C114";
+                    
+                    // Populate Select
+                    select.innerHTML = '<option value="auto">Auto-Select (Best)</option>';
+                    INSTANCES.forEach(url => {
+                        const opt = document.createElement('option');
+                        opt.value = url;
+                        opt.textContent = new URL(url).hostname;
+                        if(url === winner) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                } catch(e) {
+                    state.activeInstance = null;
+                    status.innerHTML = `Using Offline Mode (YouTube NoCookie)`;
+                    status.style.color = "#FFC107";
+                }
+            },
+
+            changeBackend() {
+                const val = document.getElementById('backend-select').value;
+                if(val === 'auto') this.findInstance();
+                else {
+                    state.activeInstance = val;
+                    document.getElementById('backend-status').innerHTML = `Manual: <span style="color:#AB47BC">${new URL(val).hostname}</span>`;
+                }
+            },
+
+            // --- VIDEO PLAYER LOGIC ---
+            launchVideo() {
+                const input = document.getElementById('video-link');
+                const url = input.value;
+                if(!url) return this.toast("Please enter a URL");
+                
+                const id = this.extractId(url);
+                if(!id) return this.toast("Invalid YouTube URL");
+                
+                this.createPlayer(id);
+                input.value = "";
+            },
+
+            extractId(url) {
+                const m = url.match(/(?:youtu\.be\/|youtube\.com\/.*v=|embed\/|shorts\/)([\w-]{11})/);
+                return m ? m[1] : null;
+            },
+
+            createPlayer(id) {
+                const container = document.getElementById('video-grid');
+                const wrapper = document.createElement('div');
+                wrapper.className = 'video-wrapper fade-in';
+                wrapper.dataset.videoid = id;
+
+                const baseSrc = state.activeInstance 
+                    ? `${state.activeInstance}/embed/${id}?autoplay=1`
+                    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+                
+                // Construct Iframe
+                let iframe;
+                if(state.xframe) {
+                    iframe = document.createElement('iframe', { is: 'x-frame-anywhere' });
+                    iframe.setAttribute('is', 'x-frame-anywhere');
+                } else {
+                    iframe = document.createElement('iframe');
+                }
+                iframe.src = baseSrc;
+                iframe.style.width = "688px";
+                iframe.style.height = "387px";
+                iframe.style.border = "none";
+                iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media");
+
+                // Side Controls
+                const ctrls = document.createElement('div');
+                ctrls.className = 'video-controls-side';
+
+                // Resize +
+                const btnPlus = document.createElement('button');
+                btnPlus.className = 'ctrl-btn';
+                btnPlus.innerHTML = '+';
+                btnPlus.onclick = () => this.resize(iframe, 1.1);
+
+                // Resize -
+                const btnMinus = document.createElement('button');
+                btnMinus.className = 'ctrl-btn';
+                btnMinus.innerHTML = '−';
+                btnMinus.onclick = () => this.resize(iframe, 0.9);
+
+                // Copy Link
+                const btnLink = document.createElement('button');
+                btnLink.className = 'ctrl-btn';
+                btnLink.innerHTML = '🔗';
+                btnLink.style.fontSize = "1rem";
+                btnLink.onclick = () => { navigator.clipboard.writeText(baseSrc); this.toast("Link Copied!"); };
+
+                // Close Button
+                const btnClose = document.createElement('button');
+                btnClose.className = 'ctrl-close ctrl-btn';
+                btnClose.innerHTML = '×';
+                btnClose.onclick = () => { wrapper.remove(); this.saveState(); };
+
+                ctrls.append(btnPlus, btnMinus, btnLink);
+                wrapper.append(iframe, ctrls, btnClose);
+                container.prepend(wrapper);
+
+                this.saveState();
+            },
+
+            resize(el, factor) {
+                const w = parseFloat(el.style.width);
+                const h = parseFloat(el.style.height);
+                el.style.width = (w * factor) + 'px';
+                el.style.height = (h * factor) + 'px';
+            },
+
+            saveState() {
+                const ids = [];
+                document.querySelectorAll('.video-wrapper').forEach(el => ids.push(el.dataset.videoid));
+                localStorage.setItem('saved_videos', JSON.stringify(ids));
+            },
+
+            loadSavedVideos() {
+                const saved = JSON.parse(localStorage.getItem('saved_videos') || '[]');
+                [...saved].reverse().forEach(id => this.createPlayer(id));
+            },
+
+            clearVideos() {
+                document.getElementById('video-grid').innerHTML = '';
+                this.saveState();
+            },
+
+            // --- SEARCH LOGIC ---
+            async search() {
+                if(!state.activeInstance) return this.toast("No Invidious backend connected. Cannot search.");
+                
+                const query = document.getElementById('search-input').value;
+                const grid = document.getElementById('search-results');
+                grid.innerHTML = '<p style="color:#aaa; width:100%; text-align:center;">Searching...</p>';
+                
+                try {
+                    const res = await fetch(`${state.activeInstance}/api/v1/search?q=${encodeURIComponent(query)}&type=video`);
+                    const data = await res.json();
+                    
+                    grid.innerHTML = '';
+                    if(!data.length) grid.innerHTML = '<p>No results found.</p>';
+
+                    data.forEach(item => {
+                        if(item.type !== 'video') return;
+                        
+                        const card = document.createElement('div');
+                        card.className = 'video-card fade-in';
+                        
+                        // Handle thumbnail variation
+                        let thumbUrl = '';
+                        if(item.videoThumbnails && item.videoThumbnails.length > 0) {
+                            thumbUrl = item.videoThumbnails.find(t => t.quality === 'medium')?.url || item.videoThumbnails[0].url;
+                        }
+
+                        card.innerHTML = `
+                            <img src="${thumbUrl}" class="thumb" loading="lazy">
+                            <div class="details">
+                                <div class="title">${item.title}</div>
+                                <div class="author">${item.author}</div>
+                            </div>
+                        `;
+                        card.onclick = () => {
+                            this.switchView('home');
+                            this.createPlayer(item.videoId);
+                        };
+                        grid.appendChild(card);
+                    });
+                } catch(e) {
+                    grid.innerHTML = '<p style="color:var(--danger)">Search failed. Try a different backend in Settings.</p>';
+                }
+            },
+
+            // --- LINKS LOGIC ---
+            async linksLoad(amount) {
+                const grid = document.getElementById('linkGrid');
+                
+                // Fetch only once
+                if(state.linksData.length === 0) {
+                    document.getElementById('fetchLinks').textContent = "Fetching...";
+                    try {
+                        const txt = await fetch("https://raw.githubusercontent.com/wea-f/Norepted/refs/heads/master/bphmirror.md").then(r=>r.text());
+                        const lines = txt.split("\n");
+                        let currentTag = "General";
+                        lines.forEach(line => {
+                            if(line.startsWith("### ")) currentTag = line.replace("### ", "").split("|")[0].trim();
+                            const match = line.match(/(https?:\/\/[^\s<]+)/);
+                            if(match) state.linksData.push({ url: match[0], tag: currentTag });
+                        });
+                        document.getElementById('selectAll').disabled = false;
+                        document.getElementById('fetchLinks').textContent = "Load More";
+                    } catch(e) {
+                        return this.toast("Failed to fetch links list");
+                    }
+                }
+
+                // Render Batch
+                const batch = state.linksData.slice(state.linksIndex, state.linksIndex + amount);
+                if(batch.length === 0) return this.toast("All links loaded!");
+
+                batch.forEach(l => {
+                    const el = document.createElement('div');
+                    el.className = 'proxy-card fade-in';
+                    el.innerHTML = `
+                        <input type="checkbox" class="proxy-checkbox" value="${l.url}">
+                        <div class="proxy-info">
+                            <span class="site-tag">${l.tag}</span>
+                            <span>${l.url.replace(/https?:\/\//, '')}</span>
+                        </div>
+                    `;
+                    el.onclick = (e) => {
+                        if(e.target.type !== 'checkbox') window.open(l.url, '_blank');
+                        else this.linksUpdateSelection(el);
+                    };
+                    grid.appendChild(el);
+                });
+                state.linksIndex += batch.length;
+                document.getElementById('progressText').textContent = `Loaded ${state.linksIndex} links.`;
+                document.getElementById('progressText').classList.remove('hidden');
+            },
+
+            linksUpdateSelection(card) {
+                const cb = card.querySelector('input');
+                if(cb.checked) {
+                    state.selectedLinks.add(cb.value);
+                    card.classList.add('selected');
+                } else {
+                    state.selectedLinks.delete(cb.value);
+                    card.classList.remove('selected');
+                }
+                
+                const count = state.selectedLinks.size;
+                document.getElementById('count').textContent = count;
+                document.getElementById('openSelected').disabled = count === 0;
+            },
+
+            linksToggleAll() {
+                const all = document.querySelectorAll('.proxy-checkbox');
+                const turnOn = Array.from(all).some(cb => !cb.checked);
+                
+                all.forEach(cb => {
+                    cb.checked = turnOn;
+                    this.linksUpdateSelection(cb.parentElement);
+                });
+            },
+
+            linksOpen() {
+                const urls = Array.from(state.selectedLinks);
+                if(urls.length > 5 && !confirm(`You are about to open ${urls.length} tabs. Continue?`)) return;
+                
+                let popupBlocked = false;
+                urls.forEach(u => {
+                    const w = window.open(u, '_blank');
+                    if(!w) popupBlocked = true;
+                });
+                
+                if(popupBlocked) alert("Some tabs were blocked. Please allow popups for this site.");
+            },
+
+            // --- BOOKMARKLETS RENDER ---
+            renderBookmarklets() {
+                const container = document.getElementById('bookmarklets-container');
+                BOOKMARKLETS.forEach(b => {
+                    const div = document.createElement('div');
+                    div.className = 'bookmarkletdiv';
+                    
+                    const href = b.code ? `javascript:${b.code}` : `javascript:fetch('${b.src}').then(r=>r.text()).then(eval)`;
+                    
+                    div.innerHTML = `
+                        <a href="${href}" class="bookmarklet secondary-btn">${b.name}</a>
+                        <p style="font-size:0.8rem; color:#aaa; margin:0;">${b.desc}</p>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            // --- UTILS ---
+            toggleOpt() {
+                state.optimized = !state.optimized;
+                localStorage.setItem('optimized', state.optimized);
+                location.reload();
+            },
+            toggleXFrame() {
+                state.xframe = !state.xframe;
+                localStorage.setItem('xframe', state.xframe);
+                this.toast(`X-Frame Proxy ${state.xframe ? 'Enabled' : 'Disabled'}`);
+            },
+            aboutBlank() {
+                const win = window.open('about:blank', '_blank');
+                if(!win) return this.toast("Allow popups first!");
+                
+                const iframe = document.createElement('iframe');
+                iframe.src = window.location.href;
+                iframe.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; border:none;";
+                
+                win.document.body.style.margin = "0";
+                win.document.body.appendChild(iframe);
+            },
+            changeFavicon(src) {
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'icon';
+                    document.head.appendChild(link);
+                }
+                link.href = src;
+            },
+            toast(msg) {
+                const t = document.createElement('div');
+                t.className = 'toast show';
+                t.textContent = msg;
+                document.getElementById('toast-container').appendChild(t);
+                setTimeout(() => t.remove(), 3000);
+            }
+        };
+
+        // Expose App
+        window.app = app;
+        
+        // Init
+        document.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+
+    <!-- =========================================
+         11. SERVER-SIDE VALIDATOR (INCLUDED AS REQUESTED)
+             This code is for Node.js environments and will not execute
+             in the browser, but serves as reference/storage.
+         ========================================= -->
+    <script type="text/plain" id="server-validator-code">
+        /* validator.js - Node.js Version */
+        import fs from 'fs';
+        import https from 'https';
+        import http from 'http';
+        import path from 'path';
+
+        const DATA_DIR = 'data';
+        if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR);
+        const VALID_FILE = path.join(DATA_DIR, 'valid.json');
+        const CANDIDATE_FILE = path.join(DATA_DIR, 'candidates.txt');
+
+        const STRUCTURE = { video: [], search: [], channel: [], playlist: [], comments: [] };
+
+        const fetchUrl = (url, timeout = 5000) => {
+            return new Promise((resolve, reject) => {
+                const lib = url.startsWith('https') ? https : http;
+                const req = lib.get(url, { timeout }, res => {
+                    let data = '';
+                    res.on('data', c => data += c);
+                    res.on('end', () => resolve({ ok: res.statusCode === 200, json: () => { try { return JSON.parse(data) } catch { return null } } }));
+                });
+                req.on('error', reject);
+                req.on('timeout', () => { req.destroy(); reject(new Error("Timeout")); });
+            });
+        };
+
+        async function validate() {
+            console.log("Starting Validation...");
+            if (!fs.existsSync(CANDIDATE_FILE)) {
+                fs.writeFileSync(CANDIDATE_FILE, "https://invidious.lunivers.trade\nhttps://yewtu.be");
+            }
+
+            const candidates = fs.readFileSync(CANDIDATE_FILE, 'utf8').split('\n').filter(Boolean);
+            const valid = { ...STRUCTURE };
+
+            for (const url of candidates) {
+                const cleanUrl = url.trim().replace(/\/$/, "");
+                console.log(`Checking ${cleanUrl}...`);
+                try {
+                    const stats = await fetchUrl(`${cleanUrl}/api/v1/stats`);
+                    if (stats.ok && stats.json()) {
+                        console.log(`  -> SUCCESS`);
+                        Object.keys(valid).forEach(k => valid[k].push(cleanUrl));
+                    } else {
+                        console.log(`  -> FAILED`);
+                    }
+                } catch (e) {
+                    console.log(`  -> ERROR: ${e.message}`);
+                }
+            }
+
+            fs.writeFileSync(VALID_FILE, JSON.stringify(valid, null, 2));
+            console.log(`Saved valid instances to ${VALID_FILE}`);
+        }
+        
+        // Run if executed directly
+        // validate();
+    </script>
+</body>
+</html>
